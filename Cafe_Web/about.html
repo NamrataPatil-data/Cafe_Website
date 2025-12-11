@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Namrata's Cafe</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <img src="assets/logo.png" alt="Namrata's Cafe Logo">
+                <span>Namrata's Cafe</span>
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li>
+                    <div class="cart-badge" onclick="goToCart()">
+                        🛒 <span class="badge">0</span>
+                    </div>
+                </li>
+            </ul>
+
+            <div class="user-actions"></div>
+            <button class="mobile-menu-btn">☰</button>
+        </div>
+    </nav>
+
+    <div style="height: 80px;"></div>
+
+    <!-- Hero -->
+    <section class="section" style="background: var(--gradient-primary); color: white; padding: 4rem 0;">
+        <div class="container text-center">
+            <h1 style="color: white; margin-bottom: 1rem;" class="fade-in">About Namrata's Cafe</h1>
+            <p style="color: var(--off-white); font-size: 1.25rem; max-width: 700px; margin: 0 auto;" class="slide-up">
+                More than just a cafe - we're a community where great food meets wonderful people
+            </p>
+        </div>
+    </section>
+
+    <!-- Our Story -->
+    <section class="section" style="background: var(--white);">
+        <div class="container">
+            <div class="grid grid-2" style="align-items: center; gap: 3rem;">
+                <div class="animate-on-scroll">
+                    <img src="assets/hero.png" alt="Cafe Interior"
+                        style="width: 100%; border-radius: var(--radius-lg); box-shadow: var(--shadow-lg);">
+                </div>
+                <div class="animate-on-scroll">
+                    <h2 class="mb-3">Our Story</h2>
+                    <p>Namrata's Cafe was born from a simple passion: to create a warm, welcoming space where people can
+                        enjoy exceptional coffee and delicious food.</p>
+                    <p>What started as a small coffee shop has grown into a beloved community hub, serving hundreds of
+                        happy customers every day. We take pride in every cup we brew and every dish we serve.</p>
+                    <p>Our commitment to quality, sustainability, and customer satisfaction drives everything we do.
+                        From sourcing the finest coffee beans to crafting each menu item with care, we never compromise
+                        on excellence.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Values -->
+    <section class="section" style="background: var(--light-gray);">
+        <div class="container">
+            <h2 class="text-center mb-4">Our Values</h2>
+            <div class="grid grid-3">
+                <div class="card text-center animate-on-scroll">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">🌟</div>
+                    <h3>Quality First</h3>
+                    <p>We use only the finest ingredients and premium coffee beans to ensure every item meets our high
+                        standards.</p>
+                </div>
+                <div class="card text-center animate-on-scroll">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">❤️</div>
+                    <h3>Made with Love</h3>
+                    <p>Every dish and beverage is crafted with care and attention to detail by our passionate team.</p>
+                </div>
+                <div class="card text-center animate-on-scroll">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">🌱</div>
+                    <h3>Sustainability</h3>
+                    <p>We're committed to eco-friendly practices and supporting local suppliers whenever possible.</p>
+                </div>
+                <div class="card text-center animate-on-scroll">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">🤝</div>
+                    <h3>Community</h3>
+                    <p>We believe in building connections and creating a space where everyone feels welcome.</p>
+                </div>
+                <div class="card text-center animate-on-scroll">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">⚡</div>
+                    <h3>Innovation</h3>
+                    <p>We constantly explore new flavors and techniques to bring you exciting menu options.</p>
+                </div>
+                <div class="card text-center animate-on-scroll">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">😊</div>
+                    <h3>Customer Joy</h3>
+                    <p>Your satisfaction is our success. We go the extra mile to ensure you have a great experience.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="section" style="background: var(--white);">
+        <div class="container">
+            <h2 class="text-center mb-4">Why Choose Namrata's Cafe?</h2>
+            <div class="grid grid-2" style="gap: 2rem;">
+                <div class="card card-glass animate-on-scroll">
+                    <h4>☕ Premium Coffee</h4>
+                    <p>Expertly roasted beans from around the world, brewed to perfection by our skilled baristas.</p>
+                </div>
+                <div class="card card-glass animate-on-scroll">
+                    <h4>🍕 Diverse Menu</h4>
+                    <p>From hearty meals to sweet treats, we have something for every craving and dietary preference.
+                    </p>
+                </div>
+                <div class="card card-glass animate-on-scroll">
+                    <h4>🏠 Cozy Atmosphere</h4>
+                    <p>A warm, inviting space perfect for work, study, or catching up with friends.</p>
+                </div>
+                <div class="card card-glass animate-on-scroll">
+                    <h4>🚀 Fast Service</h4>
+                    <p>Quick and efficient service whether you're dining in, taking out, or ordering delivery.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section" style="background: var(--gradient-accent); color: white; text-align: center;">
+        <div class="container">
+            <h2 style="color: white; margin-bottom: 1rem;">Visit Us Today!</h2>
+            <p style="color: var(--off-white); font-size: 1.25rem; margin-bottom: 2rem;">Experience the Namrata's Cafe
+                difference for yourself</p>
+            <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                <a href="menu.html" class="btn btn-primary btn-lg">View Menu</a>
+                <a href="contact.html" class="btn" style="background: white; color: var(--accent);">Contact Us</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Namrata's Cafe</h3>
+                    <p>Your favorite destination for premium coffee and delicious food.</p>
+                    <p style="margin-top: 1rem;">📍 123 Cafe Street, Food District</p>
+                    <p>📞 +91 98765 43210</p>
+                    <p>✉️ hello@namratascafe.com</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <p><a href="index.html">Home</a></p>
+                    <p><a href="menu.html">Menu</a></p>
+                    <p><a href="about.html">About Us</a></p>
+                    <p><a href="contact.html">Contact</a></p>
+                </div>
+                <div class="footer-section">
+                    <h3>Customer Service</h3>
+                    <p><a href="login.html">My Account</a></p>
+                    <p><a href="order.html">Track Order</a></p>
+                    <p><a href="#">Privacy Policy</a></p>
+                    <p><a href="#">Terms & Conditions</a></p>
+                </div>
+                <div class="footer-section">
+                    <h3>Opening Hours</h3>
+                    <p>Monday - Friday: 8:00 AM - 10:00 PM</p>
+                    <p>Saturday - Sunday: 9:00 AM - 11:00 PM</p>
+                    <p style="margin-top: 1rem;">Follow Us:</p>
+                    <p>📘 Facebook | 📷 Instagram | 🐦 Twitter</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Namrata's Cafe. All rights reserved. Made with ❤️</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/menu-data.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/orders.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Namrata's Cafe</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <img src="assets/logo.png" alt="Namrata's Cafe Logo">
+                <span>Namrata's Cafe</span>
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li>
+                    <div class="cart-badge" onclick="goToCart()">
+                        🛒 <span class="badge">0</span>
+                    </div>
+                </li>
+            </ul>
+
+            <div class="user-actions"></div>
+            <button class="mobile-menu-btn">☰</button>
+        </div>
+    </nav>
+
+    <div style="height: 80px;"></div>
+
+    <!-- Dashboard Section -->
+    <section class="section" style="background: var(--light-gray); min-height: calc(100vh - 80px);">
+        <div class="container">
+            <div class="card mb-4 scale-in">
+                <h1 id="welcomeMessage">Welcome!</h1>
+                <p>Manage your orders and profile from here</p>
+            </div>
+
+            <div class="grid grid-2" style="align-items: start; gap: 2rem;">
+                <!-- Order History -->
+                <div>
+                    <div class="card">
+                        <h3 class="mb-3">Order History</h3>
+                        <div id="orderHistory">
+                            <!-- Populated by JavaScript -->
+                        </div>
+                        <div id="noOrders" style="display: none; text-align: center; padding: 2rem;">
+                            <p style="font-size: 3rem;">📦</p>
+                            <h4>No orders yet</h4>
+                            <p>Start ordering from our menu!</p>
+                            <a href="menu.html" class="btn btn-primary mt-2">Browse Menu</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Profile -->
+                <div>
+                    <div class="card">
+                        <h3 class="mb-3">Profile Details</h3>
+
+                        <form id="profileForm">
+                            <div class="form-group">
+                                <label class="form-label">Full Name</label>
+                                <input type="text" id="profileName" class="form-input" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">Email Address</label>
+                                <input type="email" id="profileEmail" class="form-input" disabled>
+                            </div>
+
+                            <div id="profileSuccess" class="form-success" style="display: none;"></div>
+
+                            <button type="submit" class="btn btn-primary" style="width: 100%;">
+                                Update Profile
+                            </button>
+                        </form>
+
+                        <div style="margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--gray);">
+                            <button onclick="handleLogout()" class="btn btn-outline"
+                                style="width: 100%; color: var(--error); border-color: var(--error);">
+                                Logout
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Scripts -->
+    <script src="js/menu-data.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/orders.js"></script>
+    <script src="js/app.js"></script>
+
+    <script>
+        // Require authentication
+        requireAuth();
+
+        const user = auth.getCurrentUser();
+
+        // Display welcome message
+        document.getElementById('welcomeMessage').textContent = `Welcome, ${user.name}!`;
+
+        // Populate profile form
+        document.getElementById('profileName').value = user.name;
+        document.getElementById('profileEmail').value = user.email;
+
+        // Display order history
+        function displayOrderHistory() {
+            const orderHistoryDiv = document.getElementById('orderHistory');
+            const noOrdersDiv = document.getElementById('noOrders');
+            const orders = orderSystem.getUserOrders(user.id);
+
+            if (orders.length === 0) {
+                orderHistoryDiv.style.display = 'none';
+                noOrdersDiv.style.display = 'block';
+                return;
+            }
+
+            orderHistoryDiv.style.display = 'block';
+            noOrdersDiv.style.display = 'none';
+
+            // Sort orders by date (newest first)
+            orders.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+
+            orderHistoryDiv.innerHTML = orders.map(order => {
+                const statusInfo = orderSystem.getStatusDisplay(order.status);
+                return `
+          <div style="padding: 1rem; border: 2px solid var(--gray); border-radius: var(--radius-md); margin-bottom: 1rem;">
+            <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 0.5rem;">
+              <div>
+                <h4 style="margin-bottom: 0.25rem;">Order #${order.id}</h4>
+                <p style="font-size: 0.875rem; color: var(--dark-gray);">${formatDate(order.createdAt)}</p>
+              </div>
+              <span style="background: ${statusInfo.color}; color: white; padding: 0.25rem 0.75rem; border-radius: var(--radius-full); font-size: 0.875rem; font-weight: 600;">
+                ${statusInfo.text}
+              </span>
+            </div>
+            <div style="margin-bottom: 0.5rem;">
+              <p style="font-size: 0.875rem;"><strong>Items:</strong> ${order.items.length}</p>
+              <p style="font-size: 0.875rem;"><strong>Type:</strong> ${order.orderType === 'delivery' ? '🚚 Delivery' : '🏪 Pickup'}</p>
+              <p style="font-size: 0.875rem;"><strong>Total:</strong> <span style="color: var(--accent); font-weight: 600;">₹${order.total}</span></p>
+            </div>
+            <details>
+              <summary style="cursor: pointer; color: var(--primary); font-weight: 600;">View Items</summary>
+              <div style="margin-top: 0.5rem; padding-top: 0.5rem; border-top: 1px solid var(--gray);">
+                ${order.items.map(item => `
+                  <div style="display: flex; justify-content: space-between; padding: 0.25rem 0;">
+                    <span>${item.name} x${item.quantity}</span>
+                    <span>₹${item.price * item.quantity}</span>
+                  </div>
+                `).join('')}
+              </div>
+            </details>
+          </div>
+        `;
+            }).join('');
+        }
+
+        // Handle profile update
+        document.getElementById('profileForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const name = document.getElementById('profileName').value;
+            const result = auth.updateProfile({ name });
+
+            if (result.success) {
+                document.getElementById('profileSuccess').textContent = result.message;
+                document.getElementById('profileSuccess').style.display = 'block';
+                document.getElementById('welcomeMessage').textContent = `Welcome, ${name}!`;
+
+                setTimeout(() => {
+                    document.getElementById('profileSuccess').style.display = 'none';
+                }, 3000);
+            }
+        });
+
+        // Initial display
+        displayOrderHistory();
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - Namrata's Cafe</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <img src="assets/logo.png" alt="Namrata's Cafe Logo">
+                <span>Namrata's Cafe</span>
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+
+            <button class="mobile-menu-btn">☰</button>
+        </div>
+    </nav>
+
+    <div style="height: 80px;"></div>
+
+    <!-- Signup Section -->
+    <section class="section"
+        style="min-height: calc(100vh - 80px); display: flex; align-items: center; background: var(--light-gray);">
+        <div class="container">
+            <div style="max-width: 450px; margin: 0 auto;">
+                <div class="card scale-in">
+                    <div class="text-center mb-3">
+                        <h2>Create Account</h2>
+                        <p>Join Namrata's Cafe today!</p>
+                    </div>
+
+                    <form id="signupForm">
+                        <div class="form-group">
+                            <label class="form-label">Full Name</label>
+                            <input type="text" id="name" class="form-input" placeholder="John Doe" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Email Address</label>
+                            <input type="email" id="email" class="form-input" placeholder="your@email.com" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Password</label>
+                            <input type="password" id="password" class="form-input" placeholder="At least 6 characters"
+                                required>
+                            <div id="passwordStrength" style="margin-top: 0.5rem; font-size: 0.875rem;"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Confirm Password</label>
+                            <input type="password" id="confirmPassword" class="form-input"
+                                placeholder="Re-enter password" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                                <input type="checkbox" id="terms" required>
+                                <span style="font-size: 0.9rem;">I agree to the Terms & Conditions</span>
+                            </label>
+                        </div>
+
+                        <div id="errorMessage" class="form-error" style="display: none;"></div>
+                        <div id="successMessage" class="form-success" style="display: none;"></div>
+
+                        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">
+                            Create Account
+                        </button>
+                    </form>
+
+                    <div class="text-center mt-3">
+                        <p>Already have an account? <a href="login.html"
+                                style="color: var(--accent); font-weight: 600;">Login</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Scripts -->
+    <script src="js/menu-data.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/orders.js"></script>
+    <script src="js/app.js"></script>
+
+    <script>
+        // Redirect if already logged in
+        redirectIfLoggedIn();
+
+        // Password strength indicator
+        document.getElementById('password').addEventListener('input', (e) => {
+            const password = e.target.value;
+            const strengthDiv = document.getElementById('passwordStrength');
+
+            if (password.length === 0) {
+                strengthDiv.textContent = '';
+                return;
+            }
+
+            let strength = 'Weak';
+            let color = 'var(--error)';
+
+            if (password.length >= 8 && /[A-Z]/.test(password) && /[0-9]/.test(password)) {
+                strength = 'Strong';
+                color = 'var(--success)';
+            } else if (password.length >= 6) {
+                strength = 'Medium';
+                color = 'var(--warning)';
+            }
+
+            strengthDiv.textContent = `Password strength: ${strength}`;
+            strengthDiv.style.color = color;
+        });
+
+        // Handle signup form
+        document.getElementById('signupForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            const terms = document.getElementById('terms').checked;
+            const errorMsg = document.getElementById('errorMessage');
+            const successMsg = document.getElementById('successMessage');
+
+            errorMsg.style.display = 'none';
+            successMsg.style.display = 'none';
+
+            // Validate passwords match
+            if (password !== confirmPassword) {
+                errorMsg.textContent = 'Passwords do not match';
+                errorMsg.style.display = 'block';
+                return;
+            }
+
+            // Validate terms
+            if (!terms) {
+                errorMsg.textContent = 'Please accept the terms and conditions';
+                errorMsg.style.display = 'block';
+                return;
+            }
+
+            const result = auth.register(name, email, password);
+
+            if (result.success) {
+                successMsg.textContent = result.message + ' Redirecting to login...';
+                successMsg.style.display = 'block';
+
+                setTimeout(() => {
+                    window.location.href = 'login.html';
+                }, 1500);
+            } else {
+                errorMsg.textContent = result.message;
+                errorMsg.style.display = 'block';
+            }
+        });
+    </script>
+</body>
+
+</html>

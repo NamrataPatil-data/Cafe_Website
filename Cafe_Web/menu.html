@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu - Namrata's Cafe</title>
+    <meta name="description"
+        content="Browse our full menu of coffee, food, and desserts. Order online for delivery or pickup.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <img src="assets/logo.png" alt="Namrata's Cafe Logo">
+                <span>Namrata's Cafe</span>
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li>
+                    <div class="cart-badge" onclick="goToCart()">
+                        🛒 <span class="badge">0</span>
+                    </div>
+                </li>
+            </ul>
+
+            <div class="user-actions"></div>
+            <button class="mobile-menu-btn">☰</button>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <div style="height: 80px;"></div>
+    <section class="section" style="background: var(--gradient-primary); color: white; padding: 3rem 0;">
+        <div class="container text-center">
+            <h1 style="color: white; margin-bottom: 1rem;" class="fade-in">Our Menu</h1>
+            <p style="color: var(--off-white); font-size: 1.25rem;" class="slide-up">Discover our delicious selection of
+                food and beverages</p>
+        </div>
+    </section>
+
+    <!-- Menu Filters -->
+    <section class="section" style="padding-top: 2rem; padding-bottom: 1rem; background: var(--white);">
+        <div class="container">
+            <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-bottom: 2rem;">
+                <button class="btn btn-primary filter-btn active" data-category="all">All Items</button>
+                <button class="btn btn-outline filter-btn" data-category="coffee">☕ Coffee</button>
+                <button class="btn btn-outline filter-btn" data-category="pizza">🍕 Pizza</button>
+                <button class="btn btn-outline filter-btn" data-category="burger">🍔 Burgers</button>
+                <button class="btn btn-outline filter-btn" data-category="sandwich">🥪 Sandwiches</button>
+                <button class="btn btn-outline filter-btn" data-category="sweets">🍰 Sweets</button>
+                <button class="btn btn-outline filter-btn" data-category="drinks">🥤 Drinks</button>
+            </div>
+
+            <!-- Search Bar -->
+            <div style="max-width: 500px; margin: 0 auto 2rem;">
+                <input type="text" id="searchInput" class="form-input" placeholder="Search menu items..."
+                    style="padding: 1rem;">
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Items -->
+    <section class="section" style="padding-top: 1rem; background: var(--light-gray);">
+        <div class="container">
+            <div id="menuContainer" class="grid grid-3">
+                <!-- Populated by JavaScript -->
+            </div>
+            <div id="noResults" class="text-center" style="display: none; padding: 3rem;">
+                <h3>No items found</h3>
+                <p>Try adjusting your search or filter</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Namrata's Cafe</h3>
+                    <p>Your favorite destination for premium coffee and delicious food.</p>
+                    <p style="margin-top: 1rem;">📍 123 Cafe Street, Food District</p>
+                    <p>📞 +91 98765 43210</p>
+                    <p>✉️ hello@namratascafe.com</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <p><a href="index.html">Home</a></p>
+                    <p><a href="menu.html">Menu</a></p>
+                    <p><a href="about.html">About Us</a></p>
+                    <p><a href="contact.html">Contact</a></p>
+                </div>
+                <div class="footer-section">
+                    <h3>Customer Service</h3>
+                    <p><a href="login.html">My Account</a></p>
+                    <p><a href="order.html">Track Order</a></p>
+                    <p><a href="#">Privacy Policy</a></p>
+                    <p><a href="#">Terms & Conditions</a></p>
+                </div>
+                <div class="footer-section">
+                    <h3>Opening Hours</h3>
+                    <p>Monday - Friday: 8:00 AM - 10:00 PM</p>
+                    <p>Saturday - Sunday: 9:00 AM - 11:00 PM</p>
+                    <p style="margin-top: 1rem;">Follow Us:</p>
+                    <p>📘 Facebook | 📷 Instagram | 🐦 Twitter</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Namrata's Cafe. All rights reserved. Made with ❤️</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/menu-data.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/orders.js"></script>
+    <script src="js/app.js"></script>
+
+    <script>
+        let currentFilter = 'all';
+        let currentSearch = '';
+
+        // Display menu items
+        function displayMenuItems(items) {
+            const container = document.getElementById('menuContainer');
+            const noResults = document.getElementById('noResults');
+
+            container.innerHTML = '';
+
+            if (items.length === 0) {
+                noResults.style.display = 'block';
+                return;
+            }
+
+            noResults.style.display = 'none';
+
+            items.forEach((item, index) => {
+                const card = document.createElement('div');
+                card.className = 'card animate-on-scroll';
+                card.style.animationDelay = `${index * 0.1}s`;
+                card.innerHTML = `
+          <img src="${item.image}" alt="${item.name}" class="card-img">
+          <h3 class="card-title">${item.name}</h3>
+          <p class="card-text">${item.description}</p>
+          <div class="card-price">₹${item.price}</div>
+          <button onclick='handleAddToCart(${JSON.stringify(item)})' class="btn btn-primary" style="width: 100%;">
+            Add to Cart
+          </button>
+        `;
+                container.appendChild(card);
+            });
+
+            // Re-setup scroll animations
+            setupScrollAnimations();
+        }
+
+        // Filter items
+        function filterItems() {
+            let filtered = menuItems;
+
+            // Apply category filter
+            if (currentFilter !== 'all') {
+                filtered = filtered.filter(item => item.category === currentFilter);
+            }
+
+            // Apply search filter
+            if (currentSearch) {
+                filtered = filtered.filter(item =>
+                    item.name.toLowerCase().includes(currentSearch.toLowerCase()) ||
+                    item.description.toLowerCase().includes(currentSearch.toLowerCase())
+                );
+            }
+
+            displayMenuItems(filtered);
+        }
+
+        // Setup filter buttons
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Update active state
+                document.querySelectorAll('.filter-btn').forEach(b => {
+                    b.classList.remove('btn-primary', 'active');
+                    b.classList.add('btn-outline');
+                });
+                btn.classList.remove('btn-outline');
+                btn.classList.add('btn-primary', 'active');
+
+                // Update filter
+                currentFilter = btn.dataset.category;
+                filterItems();
+            });
+        });
+
+        // Setup search
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            currentSearch = e.target.value;
+            filterItems();
+        });
+
+        // Initial display
+        displayMenuItems(menuItems);
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order - Namrata's Cafe</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <img src="assets/logo.png" alt="Namrata's Cafe Logo">
+                <span>Namrata's Cafe</span>
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li>
+                    <div class="cart-badge" onclick="goToCart()">
+                        🛒 <span class="badge">0</span>
+                    </div>
+                </li>
+            </ul>
+
+            <div class="user-actions"></div>
+            <button class="mobile-menu-btn">☰</button>
+        </div>
+    </nav>
+
+    <div style="height: 80px;"></div>
+
+    <!-- Order Section -->
+    <section class="section" style="background: var(--light-gray); min-height: calc(100vh - 80px);">
+        <div class="container">
+            <h1 class="text-center mb-4">Your Order</h1>
+
+            <div class="grid grid-2" style="align-items: start; gap: 2rem;">
+                <!-- Cart Items -->
+                <div>
+                    <div class="card">
+                        <h3 class="mb-3">Cart Items</h3>
+                        <div id="cartItems">
+                            <!-- Populated by JavaScript -->
+                        </div>
+                        <div id="emptyCart" style="display: none; text-align: center; padding: 2rem;">
+                            <p style="font-size: 3rem;">🛒</p>
+                            <h3>Your cart is empty</h3>
+                            <p>Add some delicious items from our menu!</p>
+                            <a href="menu.html" class="btn btn-primary mt-2">Browse Menu</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Order Form -->
+                <div>
+                    <div class="card">
+                        <h3 class="mb-3">Order Details</h3>
+
+                        <form id="orderForm">
+                            <div class="form-group">
+                                <label class="form-label">Order Type</label>
+                                <select id="orderType" class="form-select" required>
+                                    <option value="delivery">Delivery</option>
+                                    <option value="pickup">Pickup</option>
+                                </select>
+                            </div>
+
+                            <div id="deliveryFields">
+                                <div class="form-group">
+                                    <label class="form-label">Delivery Address</label>
+                                    <textarea id="address" class="form-textarea" placeholder="Enter your full address"
+                                        required></textarea>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">Phone Number</label>
+                                <input type="tel" id="phone" class="form-input" placeholder="+91 98765 43210" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">Payment Method</label>
+                                <select id="paymentMethod" class="form-select" required>
+                                    <option value="cod">Cash on Delivery</option>
+                                    <option value="online">Online Payment</option>
+                                    <option value="card">Credit/Debit Card</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">Special Instructions (Optional)</label>
+                                <textarea id="instructions" class="form-textarea"
+                                    placeholder="Any special requests?"></textarea>
+                            </div>
+
+                            <!-- Order Summary -->
+                            <div
+                                style="background: var(--light-gray); padding: 1rem; border-radius: var(--radius-md); margin: 1rem 0;">
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                    <span>Subtotal:</span>
+                                    <span id="subtotal">₹0</span>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                    <span>Delivery Fee:</span>
+                                    <span id="deliveryFee">₹0</span>
+                                </div>
+                                <div
+                                    style="display: flex; justify-content: space-between; font-size: 1.25rem; font-weight: 700; padding-top: 0.5rem; border-top: 2px solid var(--gray);">
+                                    <span>Total:</span>
+                                    <span id="total" style="color: var(--accent);">₹0</span>
+                                </div>
+                            </div>
+
+                            <div id="orderError" class="form-error" style="display: none;"></div>
+                            <div id="orderSuccess" class="form-success" style="display: none;"></div>
+
+                            <button type="submit" id="placeOrderBtn" class="btn btn-accent" style="width: 100%;">
+                                Place Order
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Scripts -->
+    <script src="js/menu-data.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/orders.js"></script>
+    <script src="js/app.js"></script>
+
+    <script>
+        const DELIVERY_FEE = 40;
+
+        // Display cart items
+        function displayCart() {
+            const cartItemsDiv = document.getElementById('cartItems');
+            const emptyCartDiv = document.getElementById('emptyCart');
+            const items = cart.getItems();
+
+            if (items.length === 0) {
+                cartItemsDiv.style.display = 'none';
+                emptyCartDiv.style.display = 'block';
+                document.getElementById('placeOrderBtn').disabled = true;
+                return;
+            }
+
+            cartItemsDiv.style.display = 'block';
+            emptyCartDiv.style.display = 'none';
+            document.getElementById('placeOrderBtn').disabled = false;
+
+            cartItemsDiv.innerHTML = items.map(item => `
+        <div style="display: flex; gap: 1rem; padding: 1rem; border-bottom: 1px solid var(--gray); align-items: center;">
+          <img src="${item.image}" alt="${item.name}" style="width: 80px; height: 80px; object-fit: cover; border-radius: var(--radius-sm);">
+          <div style="flex: 1;">
+            <h4 style="margin-bottom: 0.25rem;">${item.name}</h4>
+            <p style="color: var(--accent); font-weight: 600;">₹${item.price}</p>
+          </div>
+          <div style="display: flex; align-items: center; gap: 0.5rem;">
+            <button onclick="updateItemQuantity(${item.id}, ${item.quantity - 1})" class="btn btn-sm btn-outline">-</button>
+            <span style="min-width: 30px; text-align: center; font-weight: 600;">${item.quantity}</span>
+            <button onclick="updateItemQuantity(${item.id}, ${item.quantity + 1})" class="btn btn-sm btn-outline">+</button>
+          </div>
+          <button onclick="removeItem(${item.id})" class="btn btn-sm btn-ghost" style="color: var(--error);">✕</button>
+        </div>
+      `).join('');
+
+            updateOrderSummary();
+        }
+
+        // Update item quantity
+        function updateItemQuantity(itemId, quantity) {
+            cart.updateQuantity(itemId, quantity);
+            displayCart();
+        }
+
+        // Remove item
+        function removeItem(itemId) {
+            cart.removeItem(itemId);
+            displayCart();
+        }
+
+        // Update order summary
+        function updateOrderSummary() {
+            const subtotal = cart.getTotal();
+            const orderType = document.getElementById('orderType').value;
+            const deliveryFee = orderType === 'delivery' ? DELIVERY_FEE : 0;
+            const total = subtotal + deliveryFee;
+
+            document.getElementById('subtotal').textContent = `₹${subtotal}`;
+            document.getElementById('deliveryFee').textContent = `₹${deliveryFee}`;
+            document.getElementById('total').textContent = `₹${total}`;
+        }
+
+        // Toggle delivery fields
+        document.getElementById('orderType').addEventListener('change', (e) => {
+            const deliveryFields = document.getElementById('deliveryFields');
+            const addressField = document.getElementById('address');
+
+            if (e.target.value === 'delivery') {
+                deliveryFields.style.display = 'block';
+                addressField.required = true;
+            } else {
+                deliveryFields.style.display = 'none';
+                addressField.required = false;
+            }
+
+            updateOrderSummary();
+        });
+
+        // Handle order form
+        document.getElementById('orderForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            if (!auth.isLoggedIn()) {
+                if (confirm('Please login to place an order. Go to login page?')) {
+                    window.location.href = 'login.html';
+                }
+                return;
+            }
+
+            const orderType = document.getElementById('orderType').value;
+            const address = document.getElementById('address').value;
+            const phone = document.getElementById('phone').value;
+            const paymentMethod = document.getElementById('paymentMethod').value;
+            const items = cart.getItems();
+            const total = cart.getTotal() + (orderType === 'delivery' ? DELIVERY_FEE : 0);
+
+            const orderData = {
+                items,
+                total,
+                orderType,
+                deliveryAddress: orderType === 'delivery' ? address : 'Pickup',
+                phone,
+                paymentMethod
+            };
+
+            const result = orderSystem.placeOrder(orderData);
+
+            if (result.success) {
+                document.getElementById('orderSuccess').textContent = result.message;
+                document.getElementById('orderSuccess').style.display = 'block';
+
+                // Clear cart
+                cart.clearCart();
+
+                // Show success and redirect
+                setTimeout(() => {
+                    window.location.href = 'dashboard.html';
+                }, 2000);
+            } else {
+                document.getElementById('orderError').textContent = result.message;
+                document.getElementById('orderError').style.display = 'block';
+            }
+        });
+
+        // Initial display
+        displayCart();
+    </script>
+</body>
+
+</html>

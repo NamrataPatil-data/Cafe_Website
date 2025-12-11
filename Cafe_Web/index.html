@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Namrata's Cafe - Premium Coffee & Food</title>
+    <meta name="description"
+        content="Welcome to Namrata's Cafe - Your destination for premium coffee, delicious food, and sweet treats. Order online or visit us today!">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Welcome Modal -->
+    <div id="welcomeModal" class="welcome-modal">
+        <div class="welcome-content">
+            <h1>Welcome to Namrata's Cafe!</h1>
+            <p>Where Every Sip Tells a Story</p>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <img src="assets/logo.png" alt="Namrata's Cafe Logo">
+                <span>Namrata's Cafe</span>
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li>
+                    <div class="cart-badge" onclick="goToCart()">
+                        🛒 <span class="badge">0</span>
+                    </div>
+                </li>
+            </ul>
+
+            <div class="user-actions">
+                <!-- Populated by JavaScript -->
+            </div>
+
+            <button class="mobile-menu-btn">☰</button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="fade-in">Namrata's Cafe</h1>
+            <p class="slide-up">Experience the perfect blend of taste, ambiance, and warmth. Your favorite cafe for
+                premium coffee and delicious food.</p>
+            <div class="hero-buttons">
+                <a href="menu.html" class="btn btn-accent btn-lg">Explore Menu</a>
+                <a href="order.html" class="btn btn-outline btn-lg" style="color: white; border-color: white;">Order
+                    Now</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Section -->
+    <section class="section" style="background: var(--white);">
+        <div class="container">
+            <h2 class="text-center mb-4">Why Choose Namrata's Cafe?</h2>
+            <div class="grid grid-3">
+                <div class="card card-glass text-center animate-on-scroll">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">☕</div>
+                    <h3>Premium Coffee</h3>
+                    <p>Expertly crafted coffee from the finest beans, brewed to perfection every time.</p>
+                </div>
+                <div class="card card-glass text-center animate-on-scroll">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">🍕</div>
+                    <h3>Delicious Food</h3>
+                    <p>From pizzas to burgers, sandwiches to sweets - we have something for everyone.</p>
+                </div>
+                <div class="card card-glass text-center animate-on-scroll">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">🚀</div>
+                    <h3>Fast Delivery</h3>
+                    <p>Quick and reliable delivery service. Enjoy our food in the comfort of your home.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Popular Items -->
+    <section class="section" style="background: var(--light-gray);">
+        <div class="container">
+            <h2 class="text-center mb-4">Popular Items</h2>
+            <div id="popularItems" class="grid grid-3">
+                <!-- Populated by JavaScript -->
+            </div>
+            <div class="text-center mt-4">
+                <a href="menu.html" class="btn btn-primary btn-lg">View Full Menu</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Preview -->
+    <section class="section" style="background: var(--white);">
+        <div class="container">
+            <div class="grid grid-2" style="align-items: center; gap: 3rem;">
+                <div class="animate-on-scroll">
+                    <h2>About Namrata's Cafe</h2>
+                    <p>We are more than just a cafe - we're a community hub where people come together to enjoy great
+                        food, amazing coffee, and wonderful conversations.</p>
+                    <p>Since our opening, we've been committed to serving the highest quality food and beverages with a
+                        smile. Every item on our menu is crafted with love and attention to detail.</p>
+                    <a href="about.html" class="btn btn-accent">Learn More</a>
+                </div>
+                <div class="animate-on-scroll">
+                    <img src="assets/hero.png" alt="Cafe Interior"
+                        style="width: 100%; border-radius: var(--radius-lg); box-shadow: var(--shadow-lg);">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="section" style="background: var(--gradient-primary); color: white; text-align: center;">
+        <div class="container">
+            <h2 style="color: white; margin-bottom: 1rem;">Ready to Order?</h2>
+            <p style="color: var(--off-white); font-size: 1.25rem; margin-bottom: 2rem;">Browse our menu and place your
+                order online for delivery or pickup!</p>
+            <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                <a href="menu.html" class="btn btn-accent btn-lg">Browse Menu</a>
+                <a href="signup.html" class="btn" style="background: white; color: var(--primary);">Create Account</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Namrata's Cafe</h3>
+                    <p>Your favorite destination for premium coffee and delicious food.</p>
+                    <p style="margin-top: 1rem;">📍 123 Cafe Street, Food District</p>
+                    <p>📞 +91 98765 43210</p>
+                    <p>✉️ hello@namratascafe.com</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <p><a href="index.html">Home</a></p>
+                    <p><a href="menu.html">Menu</a></p>
+                    <p><a href="about.html">About Us</a></p>
+                    <p><a href="contact.html">Contact</a></p>
+                </div>
+                <div class="footer-section">
+                    <h3>Customer Service</h3>
+                    <p><a href="login.html">My Account</a></p>
+                    <p><a href="order.html">Track Order</a></p>
+                    <p><a href="#">Privacy Policy</a></p>
+                    <p><a href="#">Terms & Conditions</a></p>
+                </div>
+                <div class="footer-section">
+                    <h3>Opening Hours</h3>
+                    <p>Monday - Friday: 8:00 AM - 10:00 PM</p>
+                    <p>Saturday - Sunday: 9:00 AM - 11:00 PM</p>
+                    <p style="margin-top: 1rem;">Follow Us:</p>
+                    <p>📘 Facebook | 📷 Instagram | 🐦 Twitter</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Namrata's Cafe. All rights reserved. Made with ❤️</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/menu-data.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/orders.js"></script>
+    <script src="js/app.js"></script>
+
+    <script>
+        // Welcome animation
+        window.addEventListener('load', () => {
+            const modal = document.getElementById('welcomeModal');
+            setTimeout(() => {
+                modal.style.opacity = '0';
+                setTimeout(() => {
+                    modal.style.display = 'none';
+                }, 500);
+            }, 2500);
+        });
+
+        // Display popular items
+        const popularItems = menuItems.slice(0, 6);
+        const popularItemsContainer = document.getElementById('popularItems');
+
+        popularItems.forEach(item => {
+            const card = document.createElement('div');
+            card.className = 'card animate-on-scroll';
+            card.innerHTML = `
+        <img src="${item.image}" alt="${item.name}" class="card-img">
+        <h3 class="card-title">${item.name}</h3>
+        <p class="card-text">${item.description}</p>
+        <div class="card-price">₹${item.price}</div>
+        <button onclick='handleAddToCart(${JSON.stringify(item)})' class="btn btn-primary" style="width: 100%;">
+          Add to Cart
+        </button>
+      `;
+            popularItemsContainer.appendChild(card);
+        });
+    </script>
+</body>
+
+</html>
